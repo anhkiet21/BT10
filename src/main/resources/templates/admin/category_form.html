@@ -1,0 +1,17 @@
+<form th:action="@{/admin/categories/save}" method="post" th:object="${category}" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}" />
+    <label>Tên Category:</label>
+    <input type="text" th:field="*{name}" placeholder="Tên category" />
+    <br />
+    <label>Icon:</label>
+    <input type="file" name="iconFile" />
+    <br />
+    <div th:if="${category.icon != null}">
+        <p>Ảnh hiện tại:</p>
+        <img th:if="${category.icon != null}" th:src="@{/uploads/{filename}(filename=${category.icon})}" width="50" />
+
+    </div>
+    <button type="submit">Lưu</button>
+</form>
+
+<a th:href="@{/admin/categories}">Quay lại danh sách Category</a>

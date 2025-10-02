@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Product</title>
+</head>
+
+<body>
+    <h2>Quản lý Product</h2>
+
+    <a th:href="@{/admin/products/add}">Thêm Product mới</a>
+    <br /><br />
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Mô tả</th>
+                <th>Hình ảnh</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.price}"></td>
+                <td th:text="${product.description}"></td>
+                <td>
+                    <img th:if="${product.imageUrl != null}"
+                        th:src="@{/uploads/{filename}(filename=${product.imageUrl})}" width="80" />
+
+                </td>
+                <td th:text="${product.category.name}"></td>
+                <td>
+                    <a th:href="@{'/admin/products/edit/' + ${product.id}}">Edit</a>
+                    <a th:href="@{'/admin/products/delete/' + ${product.id}}"
+                        onclick="return confirm('Bạn có chắc muốn xóa?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br />
+    <a th:href="@{/admin/home}">Quay lại trang chủ Admin</a>
+</body>
+
+</html>

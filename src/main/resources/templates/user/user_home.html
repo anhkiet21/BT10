@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home User</title>
+</head>
+
+<body>
+    <h2>Chào mừng <span th:text="${user.username}"></span>!</h2>
+
+    <p>Bạn đang ở trang chủ USER.</p>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/user/home}">Trang chủ</a></li>
+            <li><a th:href="@{/user/logout}">Đăng xuất</a></li>
+        </ul>
+    </nav>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+
+<body>
+    <h2>Đăng nhập</h2>
+
+    <form th:action="@{/user/login}" method="post" th:object="${user}">
+        <div>
+            <label>Username:</label>
+            <input type="text" th:field="*{username}" placeholder="Username" />
+        </div>
+        <div>
+            <label>Password:</label>
+            <input type="password" th:field="*{password}" placeholder="Password" />
+        </div>
+
+        <div th:if="${error != null}" th:text="${error}" style="color: red;"></div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Chưa có tài khoản? <a th:href="@{/user/register}">Register</a></p>
+</body>
+
+</html>

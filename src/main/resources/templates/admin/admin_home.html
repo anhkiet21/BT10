@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home</title>
+</head>
+
+<body>
+    <h2>Chào mừng <span th:text="${user.username}"></span>!</h2>
+
+    <p>Bạn đang ở trang chủ ADMIN.</p>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/admin/home}">Trang chủ</a></li>
+            <li><a th:href="@{/admin/categories}">Quản lý Category</a></li>
+            <li><a th:href="@{/admin/products}">Quản lý Product</a></li>
+            <li><a th:href="@{/user/logout}">Đăng xuất</a></li>
+        </ul>
+    </nav>
+</body>
+
+</html>

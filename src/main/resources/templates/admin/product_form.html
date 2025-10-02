@@ -1,0 +1,31 @@
+<form th:action="@{/admin/products/save}" method="post" th:object="${product}" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}" />
+    <label>Tên Product:</label>
+    <input type="text" th:field="*{name}" placeholder="Tên product" />
+    <br />
+    <label>Giá:</label>
+    <input type="number" th:field="*{price}" placeholder="Giá" />
+    <br />
+    <label>Mô tả:</label>
+    <textarea th:field="*{description}" placeholder="Mô tả"></textarea>
+    <br />
+    <label>Category:</label>
+    <select name="categoryId">
+        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"
+            th:selected="${product.category != null} ? ${product.category.id} == ${c.id} : false">
+        </option>
+    </select>
+    <br />
+    <label>Hình ảnh:</label>
+    <input type="file" name="imageFile" />
+    <br />
+    <div th:if="${product.imageUrl != null}">
+        <p>Ảnh hiện tại:</p>
+        <img th:if="${product.imageUrl != null}" th:src="@{/uploads/{filename}(filename=${product.imageUrl})}"
+            width="80" />
+
+    </div>
+    <button type="submit">Lưu</button>
+</form>
+
+<a th:href="@{/admin/products}">Quay lại danh sách Product</a>
